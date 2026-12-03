@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Portefeuille CSV (fourni ou généré) : non versionné
+data/*.csv
+
+# Généré par main.py (les versions SVG sont versionnées)
+assets/*.png

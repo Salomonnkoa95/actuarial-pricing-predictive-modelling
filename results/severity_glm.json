@@ -1,0 +1,37 @@
+{
+  "family": "gamma",
+  "params": {
+    "Intercept": 6.97113304007621,
+    "vehicle_age": -0.02021157231484406,
+    "vehicle_power": 0.05832024587965119,
+    "bonus_malus": -7.839077349241213e-05,
+    "driver_age_band[18-24]": -0.0984435927637795,
+    "driver_age_band[25-29]": 0.05363697351091008,
+    "driver_age_band[50-69]": -0.064853319670492,
+    "driver_age_band[70+]": -0.03539944978819354,
+    "region[IDF]": 0.2068721071676548,
+    "region[Nord]": -0.0022150533816774113,
+    "region[Ouest]": 0.024056461490422128,
+    "region[Sud]": 0.10634299138940273,
+    "vehicle_use[Professionnel]": 0.09117951912388202
+  },
+  "bse": {
+    "Intercept": 0.08022827093526719,
+    "vehicle_age": 0.0022239149463057573,
+    "vehicle_power": 0.0051010916775267355,
+    "bonus_malus": 0.000706228462159328,
+    "driver_age_band[18-24]": 0.040930221709504395,
+    "driver_age_band[25-29]": 0.05513620554862176,
+    "driver_age_band[50-69]": 0.03682545387632787,
+    "driver_age_band[70+]": 0.03774962932105754,
+    "region[IDF]": 0.038610562093447764,
+    "region[Nord]": 0.04228139103600393,
+    "region[Ouest]": 0.04161288519783827,
+    "region[Sud]": 0.040071724510089723,
+    "vehicle_use[Professionnel]": 0.03054750695678008
+  },
+  "dispersion": 0.49524612749778646,
+  "deviance": 1419.8356244606066,
+  "n_iter": 6,
+  "converged": true
+}

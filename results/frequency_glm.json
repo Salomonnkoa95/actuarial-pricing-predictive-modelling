@@ -1,0 +1,37 @@
+{
+  "family": "poisson",
+  "params": {
+    "Intercept": -3.246456914991738,
+    "vehicle_age": -0.003954952144515787,
+    "vehicle_power": 0.03963000410312179,
+    "bonus_malus": 0.010654834484353518,
+    "driver_age_band[18-24]": 0.6751493231616537,
+    "driver_age_band[25-29]": 0.19730715061244805,
+    "driver_age_band[50-69]": 0.012749868730765017,
+    "driver_age_band[70+]": 0.16140667872224085,
+    "region[IDF]": 0.18581969252092792,
+    "region[Nord]": 0.12607289476204675,
+    "region[Ouest]": -0.07446638482805028,
+    "region[Sud]": 0.06941369075314384,
+    "vehicle_use[Professionnel]": 0.2634091889040083
+  },
+  "bse": {
+    "Intercept": 0.11521421338103754,
+    "vehicle_age": 0.0031025506399748382,
+    "vehicle_power": 0.007275938532411265,
+    "bonus_malus": 0.0009959465214303845,
+    "driver_age_band[18-24]": 0.058074207186175224,
+    "driver_age_band[25-29]": 0.07825460593128253,
+    "driver_age_band[50-69]": 0.05224839769280872,
+    "driver_age_band[70+]": 0.05350810083761817,
+    "region[IDF]": 0.054809229328757356,
+    "region[Nord]": 0.0599786910636238,
+    "region[Ouest]": 0.05903116937575621,
+    "region[Sud]": 0.05685490456216651,
+    "vehicle_use[Professionnel]": 0.04334480311152417
+  },
+  "dispersion": 1.0,
+  "deviance": 11918.29326854735,
+  "n_iter": 6,
+  "converged": true
+}

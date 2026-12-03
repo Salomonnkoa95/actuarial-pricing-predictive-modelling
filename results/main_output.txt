@@ -1,0 +1,88 @@
+
+=== 1) Données ===
+30000 contrats · 23623 années d'exposition · 3572 sinistres
+Fréquence observée : 0.1512 sinistre par an
+Train : 24000 lignes · Test : 6000 lignes
+
+=== 2) GLM ===
+Fréquence : Poisson, offset log(exposure), 6 itérations IRLS
+Sévérité  : Gamma sur 2641 lignes sinistrées, dispersion phi = 0.495
+
+Relativités fréquence (exp(coef), référence = 1) :
+       variable      modalite  relativite
+    vehicle_age      +1 unité       0.996
+  vehicle_power      +1 unité       1.040
+    bonus_malus      +1 unité       1.011
+driver_age_band         30-49       1.000
+driver_age_band         18-24       1.964
+driver_age_band         25-29       1.218
+driver_age_band         50-69       1.013
+driver_age_band           70+       1.175
+         region        Centre       1.000
+         region           IDF       1.204
+         region          Nord       1.134
+         region         Ouest       0.928
+         region           Sud       1.072
+    vehicle_use         Prive       1.000
+    vehicle_use Professionnel       1.301
+
+=== 3) Benchmark ML (HistGradientBoosting) ===
+Fréquence : learning_rate = 0.05, max_leaf_nodes = 7 (CV 3 plis sur le train)
+Sévérité : learning_rate = 0.05, max_leaf_nodes = 7 (CV 3 plis sur le train)
+
+=== 4) Évaluation sur le jeu test (utilisé une seule fois) ===
+                                  GLM       ML  Modèle nul
+Fréquence - déviance Poisson   0.5038   0.5049      0.5137
+Fréquence - RMSE comptes       0.3494   0.3496           -
+Fréquence - O/E comptes        1.0091   1.0120           -
+Sévérité - déviance Gamma      0.4965   0.5086           -
+Sévérité - MAE coût moyen    815.1411 823.2002           -
+Prime pure - MAE charge      313.3843 309.6817           -
+Prime pure - RMSE charge     657.6173 658.8032           -
+Prime pure - O/E charge        1.0160   1.0471           -
+Prime pure - O/E IC bas        0.9306   0.9592           -
+Prime pure - O/E IC haut       1.1073   1.1413           -
+
+=== 5) O/E de la charge sinistres par segment ===
+
+GLM
+        segment      modalite  n_contrats    oe  ic_bas  ic_haut  alerte
+driver_age_band         18-24         597 0.940   0.715    1.178   False
+driver_age_band         25-29         425 1.011   0.744    1.317   False
+driver_age_band         30-49        1763 1.120   0.939    1.304   False
+driver_age_band         50-69        1858 1.029   0.862    1.220   False
+driver_age_band           70+        1357 0.934   0.783    1.120   False
+         region        Centre        1466 1.059   0.857    1.263   False
+         region           IDF        1211 1.006   0.837    1.201   False
+         region          Nord         898 0.949   0.734    1.196   False
+         region         Ouest        1230 1.052   0.808    1.270   False
+         region           Sud        1195 1.002   0.791    1.224   False
+    vehicle_use         Prive        4753 1.086   0.982    1.201   False
+    vehicle_use Professionnel        1247 0.830   0.676    0.994    True
+    power_class           4-5        1314 0.889   0.697    1.099   False
+    power_class           6-7        1366 1.049   0.852    1.235   False
+    power_class           8-9        1291 0.959   0.789    1.136   False
+    power_class         10-12        2029 1.073   0.910    1.243   False
+Segments signalés : vehicle_use=Professionnel
+
+ML
+        segment      modalite  n_contrats    oe  ic_bas  ic_haut  alerte
+driver_age_band         18-24         597 0.990   0.753    1.247   False
+driver_age_band         25-29         425 1.093   0.797    1.417   False
+driver_age_band         30-49        1763 1.130   0.948    1.310   False
+driver_age_band         50-69        1858 1.014   0.850    1.202   False
+driver_age_band           70+        1357 1.009   0.840    1.215   False
+         region        Centre        1466 1.063   0.867    1.266   False
+         region           IDF        1211 1.091   0.899    1.297   False
+         region          Nord         898 0.977   0.751    1.228   False
+         region         Ouest        1230 1.054   0.809    1.271   False
+         region           Sud        1195 1.023   0.811    1.248   False
+    vehicle_use         Prive        4753 1.095   0.990    1.211   False
+    vehicle_use Professionnel        1247 0.910   0.737    1.096   False
+    power_class           4-5        1314 0.846   0.666    1.052   False
+    power_class           6-7        1366 1.105   0.896    1.299   False
+    power_class           8-9        1291 0.998   0.819    1.187   False
+    power_class         10-12        2029 1.121   0.948    1.297   False
+Segments signalés : aucun
+
+Graphiques : assets/frequency_diagnostics.png, assets/severity_diagnostics.png, assets/segment_oe.png
